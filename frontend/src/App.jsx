@@ -23,6 +23,9 @@ import {
 
 import "./App.css";
 
+// Deployed Render backend
+const API_BASE_URL = "https://hiresense-ai-60xp.onrender.com";
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -72,7 +75,7 @@ function App() {
     fileInputRef.current?.click();
   };
 
-  // Send resume to FastAPI
+  // Send resume to deployed FastAPI backend
   const handleAnalyze = async () => {
     if (!selectedFile) {
       setAnalysisError("Please select a PDF resume first.");
@@ -91,7 +94,7 @@ function App() {
       formData.append("category", "All Industries");
 
       const response = await fetch(
-        "http://127.0.0.1:8000/analyze",
+        `${API_BASE_URL}/analyze`,
         {
           method: "POST",
           body: formData,
@@ -124,7 +127,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/download-report",
+        `${API_BASE_URL}/download-report`,
         {
           method: "POST",
           headers: {
